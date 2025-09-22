@@ -1,0 +1,113 @@
+//Capítulo 8 – Estruturas de Controle
+
+i := 1
+goto check
+
+loop:
+    print(i)
+    i := i + 1
+
+check:
+    if (i <= 10) then
+        goto loop
+
+//(1) Versão com while (Python)
+i = 1
+while i <= 10:
+    print(i)
+    i = i + 1
+
+//(2) Versão com for (Python)
+for i in range(1, 11):
+    print(i)
+
+
+#include <stdio.h>
+
+// Função para calcular fatorial
+int fatorial(int n) {
+    int fat = 1;
+    for(int i = 1; i <= n; i++) {
+        fat *= i;
+    }
+    return fat;
+}
+
+int main() {
+    int opcao, num;
+
+    do {
+        printf("\nMenu:\n");
+        printf("1. Calcular o quadrado de um numero\n");
+        printf("2. Calcular o fatorial de um numero\n");
+        printf("3. Sair\n");
+        printf("Escolha uma opcao: ");
+        scanf("%d", &opcao);
+
+        switch(opcao) {
+            case 1:
+                printf("Digite um numero: ");
+                scanf("%d", &num);
+                printf("Quadrado: %d\n", num * num);
+                break;
+            case 2:
+                printf("Digite um numero: ");
+                scanf("%d", &num);
+                printf("Fatorial: %d\n", fatorial(num));
+                break;
+            case 3:
+                printf("Saindo...\n");
+                break;
+            default:
+                printf("Opcao invalida!\n");
+        }
+    } while(opcao != 3);
+
+    return 0;
+}
+
+//(2) Menu em Python (usando if/elif/else)
+def fatorial(n):
+    fat = 1
+    for i in range(1, n+1):
+        fat *= i
+    return fat
+
+while True:
+    print("\nMenu:")
+    print("1. Calcular o quadrado de um número")
+    print("2. Calcular o fatorial de um número")
+    print("3. Sair")
+
+    opcao = int(input("Escolha uma opção: "))
+
+    if opcao == 1:
+        num = int(input("Digite um número: "))
+        print("Quadrado:", num * num)
+    elif opcao == 2:
+        num = int(input("Digite um número: "))
+        print("Fatorial:", fatorial(num))
+    elif opcao == 3:
+        print("Saindo...")
+        break
+    else:
+        print("Opção inválida!")
+
+
+//Atividade 3 – Explorando alternativas ao goto
+Código em Python (usando break, continue e return)
+def processa_lista(numeros):
+    for n in numeros:
+        if n == 0:
+            print("Encontrado zero, encerrando execução (break).")
+            break
+        if n < 0:
+            continue
+        if n % 2 == 0:
+            return n * 2
+    return None
+
+// Exemplo de uso
+lista = [5, -3, 7, -1, 4, 9, 0, 8]
+resultado = processa_lista(lista)
+print("Resultado:", resultado)
